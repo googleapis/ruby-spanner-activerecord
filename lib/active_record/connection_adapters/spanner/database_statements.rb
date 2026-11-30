@@ -441,10 +441,8 @@ module ActiveRecord
           )
         end
 
-        COMMENT_REGEX = %r{(?:--.*\n)|/\*(?>[^*]++|\*(?!/))*\*/} \
-            unless defined? ActiveRecord::ConnectionAdapters::AbstractAdapter::COMMENT_REGEX
-        COMMENT_REGEX = ActiveRecord::ConnectionAdapters::AbstractAdapter::COMMENT_REGEX \
-            if defined? ActiveRecord::ConnectionAdapters::AbstractAdapter::COMMENT_REGEX
+        COMMENT_REGEX = %r{(?:--.*\n)|/\*(?>[^*]++|\*(?!/))*\*/}
+        private_constant :COMMENT_REGEX
 
         HASH_COMMENT_REGEX = /#.*\n/
         private_constant :HASH_COMMENT_REGEX

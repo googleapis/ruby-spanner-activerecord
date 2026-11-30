@@ -147,6 +147,7 @@ class DatabaseStatementsTest < TestHelper::MockActiveRecordTest
       " @{USE_ADDITIONAL_PARALLELISM=true}SELECT * FROM users",
       "@{OPTIMIZER_STATISTICS_PACKAGE='a}b'} SELECT * FROM users",
       "/* comment */ -- line\n # hash comment\n @{FORCE_INDEX=idx} (SELECT 1)",
+      "/** header **/\nSELECT 1",
       "# hash comment\nSELECT * FROM users",
       "SELECT 1 /* \xFF */".dup.force_encoding(Encoding::UTF_8),
       "WITH cte AS (SELECT 1) SELECT * FROM cte",
@@ -167,6 +168,7 @@ class DatabaseStatementsTest < TestHelper::MockActiveRecordTest
       "INSERT INTO users (id) VALUES (1)",
       "UPDATE users SET name = 'a'",
       "DELETE FROM users WHERE id = 1",
+      "/* comment **/ UPDATE users SET a = 1",
       "# hash comment\nUPDATE users SET name = 'a'",
       " @{USE_ADDITIONAL_PARALLELISM=true}UPDATE users SET name = 'a'",
       "@{OPTIMIZER_STATISTICS_PACKAGE='a}b'} DELETE FROM users WHERE id = 1",
@@ -187,8 +189,10 @@ class DatabaseStatementsTest < TestHelper::MockActiveRecordTest
   end
 
   def test_sql_statement_type_with_statement_hints_and_ddl_keywords
+    assert_equal :dql, @adapter.send(:sql_statement_type, "/** header **/\nSELECT 1")
     assert_equal :dql, @adapter.send(:sql_statement_type, " @{USE_ADDITIONAL_PARALLELISM=true}SELECT * FROM users")
     assert_equal :dql, @adapter.send(:sql_statement_type, "# hash comment\nSELECT * FROM users")
+    assert_equal :dml, @adapter.send(:sql_statement_type, "/* comment **/ UPDATE users SET a = 1")
     assert_equal :dml, @adapter.send(:sql_statement_type, " @{USE_ADDITIONAL_PARALLELISM=true}UPDATE users SET name = 'a'")
     assert_equal :dml, @adapter.send(:sql_statement_type, "# hash comment\nUPDATE users SET name = 'a'")
     assert_equal :dml, @adapter.send(:sql_statement_type, "@{a='}'} DELETE FROM users WHERE id = 1")
