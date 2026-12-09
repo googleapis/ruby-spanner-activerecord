@@ -77,12 +77,12 @@ GEM
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-cloud-errors (1.7.1)
-    google-cloud-spanner (2.37.3)
+    google-cloud-spanner (2.37.4)
       bigdecimal (>= 3.0, < 5)
       concurrent-ruby (~> 1.0)
       google-cloud-core (~> 1.7)
       google-cloud-spanner-admin-database-v1 (~> 1.4)
-      google-cloud-spanner-admin-instance-v1 (~> 1.6)
+      google-cloud-spanner-admin-instance-v1 (>= 1.6, < 3)
       google-cloud-spanner-v1 (~> 1.12)
     google-cloud-spanner-admin-database-v1 (1.16.0)
       gapic-common (~> 1.6)
@@ -265,7 +265,7 @@ GEM
       prism (~> 1.7)
     ruby-progressbar (1.13.0)
     securerandom (0.4.1)
-    signet (0.22.3)
+    signet (0.22.4)
       addressable (~> 2.8)
       faraday (>= 0.17.5, < 3.a)
       jwt (>= 2.2.2, < 4.0)
@@ -377,7 +377,7 @@ CHECKSUMS
   google-cloud-core (1.9.1) sha256=6590e393cbeadf018e6880038e19348d2ccfc83000625c569a9b21ab3b450af0
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-cloud-errors (1.7.1) sha256=818bcf30998d10f28f30532a2595b49438cb7abf42f6ac495843078839987207
-  google-cloud-spanner (2.37.3) sha256=0f5238e827675782ffdaed518c7bcd3450595ac12fa089ba0e7c81fca2cec591
+  google-cloud-spanner (2.37.4) sha256=24dee6bfaca2a8d5163ca1239a6d23813fa3bb265c35dedd8377c10a5bbaae9e
   google-cloud-spanner-admin-database-v1 (1.16.0) sha256=e6f35a6b01f6355a7c5134167025f0a10fc1e2bdad527047f874b069e64aaec7
   google-cloud-spanner-admin-instance-v1 (1.6.0) sha256=1775b56518665854b27af393378761e6ff9b12156d746168df7bb14ce0138d54
   google-cloud-spanner-v1 (1.21.0) sha256=b95d1102d4b9b3af1370cdd4477ea34fed6fda6aa575ef0f091d1d64ae2e2c44
@@ -451,7 +451,7 @@ CHECKSUMS
   rubocop-ast (1.50.0) sha256=b9ca88300da0803ee222ad20cdb30494c0a784eed06fdc35d254b06d662788db
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
-  signet (0.22.3) sha256=1e38bb7f0eedf4e3e057b374e7c9bad963a60ae28fccf399fab98f0e2f43a38e
+  signet (0.22.4) sha256=67ca7eb706eb8cbeeed194c0b37e50ed965adfc1b0f25cdb355474ff9399f99b
   simplecov (0.22.0) sha256=fe2622c7834ff23b98066bb0a854284b2729a569ac659f82621fc22ef36213a5
   simplecov-html (0.13.2) sha256=bd0b8e54e7c2d7685927e8d6286466359b6f16b18cb0df47b508e8d73c777246
   simplecov_json_formatter (0.1.4) sha256=529418fbe8de1713ac2b2d612aa3daa56d316975d307244399fa4838c601b428
