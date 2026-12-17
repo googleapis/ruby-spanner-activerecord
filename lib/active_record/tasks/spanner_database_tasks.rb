@@ -8,10 +8,26 @@ require "active_record/connection_adapters/spanner_adapter"
 
 module ActiveRecord
   module Tasks
-    class SpannerDatabaseTasks
+    # ActiveRecord 8.1+ extracts shared database task behavior (such as
+    # `check_current_protected_environment!`) into `AbstractTasks`.
+    SpannerDatabaseTasksBase =
+      defined?(ActiveRecord::Tasks::AbstractTasks) ? ActiveRecord::Tasks::AbstractTasks : Object
+    private_constant :SpannerDatabaseTasksBase
+
+    class SpannerDatabaseTasks < SpannerDatabaseTasksBase
+      def self.using_database_configurations?
+        true
+      end
+
       def initialize config
-        config = config.symbolize_keys
-        @connection = ActiveRecordSpannerAdapter::Connection.new config
+        if config.respond_to? :configuration_hash
+          super if SpannerDatabaseTasksBase != Object
+          configuration = config.configuration_hash
+        else
+          configuration = config.symbolize_keys
+          @configuration_hash = configuration if SpannerDatabaseTasksBase != Object
+        end
+        @connection = ActiveRecordSpannerAdapter::Connection.new configuration
       end
 
       def create
