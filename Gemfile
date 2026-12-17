@@ -4,7 +4,7 @@ source "https://rubygems.org"
 gemspec
 
 unless ENV["APPRAISAL_INITIALIZED"] || ENV["APPRAISAL_UNDER_TEST"] || (ENV["BUNDLE_GEMFILE"] && ENV["BUNDLE_GEMFILE"].include?("gemfiles/"))
-  ar_version = ENV.fetch("AR_VERSION", "~> 7.1.0")
+  ar_version = ENV.fetch("AR_VERSION", "~> 8.1.0")
   gem "activerecord", ar_version
 end
 gem "docker-api"
