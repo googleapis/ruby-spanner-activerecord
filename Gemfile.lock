@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    activerecord-spanner-adapter (2.7.1)
+    activerecord-spanner-adapter (2.7.2)
       activerecord (>= 7.1, < 9)
       google-cloud-spanner (~> 2.37)
       google-cloud-spanner-v1 (~> 1.12)
@@ -75,7 +75,7 @@ GEM
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-cloud-errors (1.7.1)
-    google-cloud-spanner (2.37.6)
+    google-cloud-spanner (2.37.7)
       bigdecimal (>= 3.0, < 5)
       concurrent-ruby (~> 1.0)
       google-cloud-core (~> 1.7)
@@ -342,7 +342,7 @@ DEPENDENCIES
 CHECKSUMS
   activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
   activerecord (8.1.4.1) sha256=bd65599ca0b5d210937f835d42c7aff69d271741c75aab022730be6cbce67e87
-  activerecord-spanner-adapter (2.7.1)
+  activerecord-spanner-adapter (2.7.2)
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
   appraisal (2.5.0) sha256=36989221be127913b0dba8d114da2001e6b2dceea7bd4951200eaba764eed3ce
@@ -366,7 +366,7 @@ CHECKSUMS
   google-cloud-core (1.9.1) sha256=6590e393cbeadf018e6880038e19348d2ccfc83000625c569a9b21ab3b450af0
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-cloud-errors (1.7.1) sha256=818bcf30998d10f28f30532a2595b49438cb7abf42f6ac495843078839987207
-  google-cloud-spanner (2.37.6) sha256=bdf36de92cd0f05842fe0dd260a4da5fa05ddbc02fc239c4e5e92d77f01aefd2
+  google-cloud-spanner (2.37.7) sha256=8220a3c2990ac223e936b48eb59956f6dec681e33edc1ff7a4e5a2950fc4342d
   google-cloud-spanner-admin-database-v1 (1.16.0) sha256=e6f35a6b01f6355a7c5134167025f0a10fc1e2bdad527047f874b069e64aaec7
   google-cloud-spanner-admin-instance-v1 (1.6.0) sha256=1775b56518665854b27af393378761e6ff9b12156d746168df7bb14ce0138d54
   google-cloud-spanner-v1 (1.21.0) sha256=b95d1102d4b9b3af1370cdd4477ea34fed6fda6aa575ef0f091d1d64ae2e2c44
