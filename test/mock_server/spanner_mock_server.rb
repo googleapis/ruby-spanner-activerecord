@@ -52,6 +52,7 @@ class SpannerMockServer < Google::Cloud::Spanner::V1::Spanner::Service
 
   def create_session request, _unused_call
     @requests << request
+    raise_queued_error __method__.to_s
     do_create_session request.database
   end
 
@@ -102,7 +103,7 @@ class SpannerMockServer < Google::Cloud::Spanner::V1::Spanner::Service
     transaction_id = created_transaction&.id || request.transaction&.id
     validate_transaction request.session, transaction_id if transaction_id && transaction_id != ""
 
-    raise @errors[request.sql].pop if @errors[request.sql] && !@errors[request.sql].empty?
+    raise_queued_error request.sql
     result = get_statement_result(request.sql, request.params).clone
     if result.result_type == StatementResult::EXCEPTION
       raise result.result
@@ -154,7 +155,7 @@ class SpannerMockServer < Google::Cloud::Spanner::V1::Spanner::Service
 
   def begin_transaction request, _unused_call
     @requests << request
-    raise @errors[__method__.to_s].pop if @errors[__method__.to_s] && !@errors[__method__.to_s].empty?
+    raise_queued_error __method__.to_s
     validate_session request.session
     do_create_transaction request.session
   end
@@ -224,6 +225,11 @@ class SpannerMockServer < Google::Cloud::Spanner::V1::Spanner::Service
   end
 
   private
+
+  def raise_queued_error key
+    error = @errors[key]&.pop
+    raise error if error
+  end
 
   def normalize_params params
     params.each_with_object({}) do |(key, value), normalized|
