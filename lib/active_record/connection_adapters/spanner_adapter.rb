@@ -36,11 +36,8 @@ module ActiveRecord
         connection = ActiveRecordSpannerAdapter::Connection.new config
         connection.connect!
         ConnectionAdapters::SpannerAdapter.new connection, logger, nil, config
-      rescue Google::Cloud::Error => error
-        if error.instance_of? Google::Cloud::NotFoundError
-          raise ActiveRecord::NoDatabaseError
-        end
-        raise error
+      rescue Google::Cloud::NotFoundError => error
+        raise ActiveRecord::NoDatabaseError, error.message
       end
     end
   end
@@ -62,9 +59,13 @@ module ActiveRecord
       def initialize config_or_deprecated_connection, deprecated_logger = nil,
                      deprecated_connection_options = nil, deprecated_config = nil
         if config_or_deprecated_connection.is_a? Hash
-          @connection = ActiveRecordSpannerAdapter::Connection.new config_or_deprecated_connection
-          @connection.connect!
           super config_or_deprecated_connection
+          @connection = ActiveRecordSpannerAdapter::Connection.new @config
+          begin
+            @connection.connect!
+          rescue Google::Cloud::NotFoundError => error
+            raise ActiveRecord::NoDatabaseError, error.message
+          end
           @raw_connection ||= @connection
         else
           @connection = config_or_deprecated_connection
@@ -113,8 +114,10 @@ module ActiveRecord
         connection = ActiveRecordSpannerAdapter::Connection.new config
         connection.connect!
         true
-      rescue ActiveRecord::NoDatabaseError
+      rescue ActiveRecord::NoDatabaseError, Google::Cloud::NotFoundError
         false
+      ensure
+        connection&.disconnect!
       end
 
       # Connection management
